@@ -18,6 +18,8 @@ import './SafeMath.sol';
  *   shares instead of lambda because it's easier to grok.
  */
 library ElasticMath {
+  // Core calculation functions for ElasticDAO math operations
+
   /**
    * @dev calculates the value of capitalDelta; the amount of ETH backing each
    * governance token.
@@ -32,6 +34,7 @@ library ElasticMath {
     pure
     returns (uint256)
   {
+    // Calculate the capital delta using fixed-point division
     return wdiv(totalEthValue, totalSupplyOfTokens);
   }
 
@@ -144,6 +147,7 @@ library ElasticMath {
    * @return uint256
    */
   function wmul(uint256 a, uint256 b) internal pure returns (uint256) {
+    // Fixed-point multiplication with rounding
     return SafeMath.add(SafeMath.mul(a, b), 1000000000000000000 / 2) / 1000000000000000000;
   }
 
@@ -156,6 +160,7 @@ library ElasticMath {
    * @return uint256
    */
   function wdiv(uint256 a, uint256 b) internal pure returns (uint256) {
+    // Fixed-point division with rounding
     return SafeMath.add(SafeMath.mul(a, 1000000000000000000), b / 2) / b;
   }
 }

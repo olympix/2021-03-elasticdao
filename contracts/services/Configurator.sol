@@ -13,8 +13,12 @@ import '@pie-dao/proxy/contracts/PProxy.sol';
 /**
  * @notice This contract is used for configuring ElasticDAOs
  * @dev The main reason for having this is to decrease the size of ElasticDAO.sol
+ *
+ * This contract serves as a factory and configuration helper for deploying
+ * new ElasticDAO instances with their associated ecosystem components.
  */
 contract Configurator {
+
   /**
    * @dev creates DAO.Instance record
    * @param _summoners addresses of the summoners
@@ -119,10 +123,15 @@ contract Configurator {
     return token;
   }
 
+  // Internal helper function for proxy deployment
   function _deployProxy(address _implementationAddress, address _owner) internal returns (address) {
+    // Deploy new proxy contract
     PProxy proxy = new PProxy();
+
+    // Configure proxy with implementation and owner
     proxy.setImplementation(_implementationAddress);
     proxy.setProxyOwner(_owner);
+
     return address(proxy);
   }
 }
