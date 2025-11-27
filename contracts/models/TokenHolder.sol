@@ -15,8 +15,13 @@ import '../services/ReentryProtection.sol';
  * @dev ElasticDAO network contracts can read/write from this contract
  * Serialize - Translation of data from the concerned struct to key-value pairs
  * Deserialize - Translation of data from the key-value pairs to a struct
+ *
+ * The TokenHolder contract maintains a mapping of token holders and their
+ * associated lambda (share) values within the ElasticDAO ecosystem.
  */
 contract TokenHolder is EternalModel, ReentryProtection {
+
+  // Instance struct represents a token holder's data
   struct Instance {
     address account;
     uint256 lambda;
@@ -51,9 +56,13 @@ contract TokenHolder is EternalModel, ReentryProtection {
    * @param _record Instance
    */
   function serialize(Instance memory _record) external preventReentry {
+    // Verify the caller is authorized (must be the token contract)
     require(msg.sender == _record.token.uuid, 'ElasticDAO: Unauthorized');
 
+    // Store lambda value for this token holder
     setUint(keccak256(abi.encode(_record.token.uuid, _record.account, 'lambda')), _record.lambda);
+
+    // Mark this token holder as existing
     setBool(keccak256(abi.encode(_record.token.uuid, _record.account, 'exists')), true);
 
     emit Serialized(_record.account, _record.token.uuid);
